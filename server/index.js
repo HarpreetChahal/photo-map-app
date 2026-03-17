@@ -220,6 +220,14 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/', (_req, res) => {
+  res.json({
+    ok: true,
+    service: 'photo-map-server',
+    endpoints: ['/api/health', '/api/photos'],
+  });
+});
+
 app.get('/api/photos', async (_req, res, next) => {
   try {
     const db = await getDb();
